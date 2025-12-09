@@ -1,0 +1,331 @@
+/**
+ * AOPC - CSS Crítico (inline no head)
+ * Estilos mínimos para First Contentful Paint rápido
+ */
+
+/* Reset mínimo */
+*,*::before,*::after{box-sizing:border-box}
+
+/* Variáveis CSS */
+:root {
+    --aopc-primary: #2563eb;
+    --aopc-primary-hover: #1d4ed8;
+    --aopc-success: #16a34a;
+    --aopc-success-hover: #15803d;
+    --aopc-error: #dc2626;
+    --aopc-text: #1f2937;
+    --aopc-text-light: #6b7280;
+    --aopc-border: #e5e7eb;
+    --aopc-bg: #f9fafb;
+    --aopc-white: #ffffff;
+    --aopc-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --aopc-shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+    --aopc-radius: 8px;
+    --aopc-radius-lg: 12px;
+    --aopc-transition: 0.2s ease;
+}
+
+/* Layout base */
+.aopc-checkout {
+    min-height: 100vh;
+    background: var(--aopc-bg);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--aopc-text);
+    line-height: 1.5;
+}
+
+/* Header */
+.aopc-header {
+    background: var(--aopc-white);
+    border-bottom: 1px solid var(--aopc-border);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.aopc-header__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.aopc-header__logo img {
+    max-height: 40px;
+    width: auto;
+}
+
+.aopc-header__secure {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--aopc-success);
+    font-weight: 500;
+}
+
+/* Container principal */
+.aopc-main {
+    padding: 24px 0 100px;
+}
+
+.aopc-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+    align-items: start;
+}
+
+/* Coluna do formulário */
+.aopc-form-column {
+    background: var(--aopc-white);
+    border-radius: var(--aopc-radius-lg);
+    box-shadow: var(--aopc-shadow);
+    padding: 24px;
+}
+
+/* Progresso */
+.aopc-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--aopc-border);
+}
+
+.aopc-progress__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.aopc-progress__number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--aopc-border);
+    color: var(--aopc-text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--aopc-transition);
+}
+
+.aopc-progress__step--active .aopc-progress__number,
+.aopc-progress__step--completed .aopc-progress__number {
+    background: var(--aopc-primary);
+    color: var(--aopc-white);
+}
+
+.aopc-progress__step--completed .aopc-progress__number {
+    background: var(--aopc-success);
+}
+
+.aopc-progress__label {
+    font-size: 12px;
+    color: var(--aopc-text-light);
+    font-weight: 500;
+}
+
+.aopc-progress__step--active .aopc-progress__label {
+    color: var(--aopc-primary);
+}
+
+.aopc-progress__line {
+    width: 40px;
+    height: 2px;
+    background: var(--aopc-border);
+    margin: 0 8px 20px;
+}
+
+/* Steps */
+.aopc-step {
+    display: none;
+}
+
+.aopc-step--active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.aopc-step__title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aopc-step__icon {
+    font-size: 24px;
+}
+
+/* Formulário */
+.aopc-form-group {
+    margin-bottom: 16px;
+}
+
+.aopc-form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.aopc-form-group--full { flex: 1; }
+.aopc-form-group--half { flex: 1; }
+.aopc-form-group--3 { flex: 3; }
+.aopc-form-group--1 { flex: 1; min-width: 100px; }
+
+.aopc-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--aopc-text);
+}
+
+.aopc-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--aopc-border);
+    border-radius: var(--aopc-radius);
+    font-size: 16px;
+    transition: var(--aopc-transition);
+    background: var(--aopc-white);
+}
+
+.aopc-input:focus {
+    outline: none;
+    border-color: var(--aopc-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.aopc-input::placeholder {
+    color: #9ca3af;
+}
+
+.aopc-input--cep {
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* Botões */
+.aopc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: var(--aopc-radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--aopc-transition);
+}
+
+.aopc-btn--primary {
+    background: var(--aopc-primary);
+    color: var(--aopc-white);
+}
+
+.aopc-btn--primary:hover:not(:disabled) {
+    background: var(--aopc-primary-hover);
+}
+
+.aopc-btn--success {
+    background: var(--aopc-success);
+}
+
+.aopc-btn--success:hover:not(:disabled) {
+    background: var(--aopc-success-hover);
+}
+
+.aopc-btn--secondary {
+    background: transparent;
+    color: var(--aopc-text-light);
+    border: 1px solid var(--aopc-border);
+}
+
+.aopc-btn--secondary:hover {
+    background: var(--aopc-bg);
+}
+
+.aopc-btn--full {
+    width: 100%;
+}
+
+.aopc-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Resumo */
+.aopc-summary-column {
+    position: sticky;
+    top: 80px;
+}
+
+.aopc-summary {
+    background: var(--aopc-white);
+    border-radius: var(--aopc-radius-lg);
+    box-shadow: var(--aopc-shadow);
+    padding: 24px;
+}
+
+.aopc-summary__title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.aopc-summary__count {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--aopc-text-light);
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .aopc-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .aopc-summary-column {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        z-index: 90;
+        display: none;
+    }
+    
+    .aopc-progress__label {
+        display: none;
+    }
+    
+    .aopc-progress__line {
+        margin-bottom: 0;
+    }
+}
